@@ -1,5 +1,5 @@
 site_name: Internet2 NS Security Documentation
-theme: readthedocs
+theme: 
 extra_css: [extra.css]
 pages:
 - Home: index.md
