@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="shortcut icon" href="../../img/favicon.ico">
+  <title>Validation - Internet2 NS Security Documentation</title>
+  <link href='https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Slab:400,700|Inconsolata:400,700' rel='stylesheet' type='text/css'>
+
+  <link rel="stylesheet" href="../../css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../css/theme_extra.css" type="text/css" />
+  <link rel="stylesheet" href="../../css/highlight.css">
+  <link href="../../extra.css" rel="stylesheet">
+  
+  <script>
+    // Current page data
+    var mkdocs_page_name = "Validation";
+    var mkdocs_page_input_path = "bgpflowspec/BGPFlowspecValidation.md";
+    var mkdocs_page_url = "/bgpflowspec/BGPFlowspecValidation/";
+  </script>
+  
+  <script src="../../js/jquery-2.1.1.min.js"></script>
+  <script src="../../js/modernizr-2.8.3.min.js"></script>
+  <script type="text/javascript" src="../../js/highlight.pack.js"></script> 
+  
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+      <div class="wy-side-nav-search">
+        <a href="../.." class="icon icon-home"> Internet2 NS Security Documentation</a>
+        <div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+	<ul class="current">
+	  
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../..">Home</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <span class="caption-text">BGP Flowspec</span>
+    <ul class="subnav">
+                <li class="">
+                    
+    <a class="" href="../BGPFlowspecIntro/">Intro</a>
+                </li>
+                <li class=" current">
+                    
+    <a class="current" href="./">Validation</a>
+    <ul class="subnav">
+            
+    <li class="toctree-l3"><a href="#bgp-flowspec-validation">BGP Flowspec validation</a></li>
+    
+        <ul>
+        
+            <li><a class="toctree-l4" href="#flow-validation">Flow Validation</a></li>
+        
+        </ul>
+    
+
+    </ul>
+                </li>
+    </ul>
+	    </li>
+          
+        </ul>
+      </div>
+      &nbsp;
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+        <a href="../..">Internet2 NS Security Documentation</a>
+      </nav>
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../..">Docs</a> &raquo;</li>
+    
+      
+        
+          <li>BGP Flowspec &raquo;</li>
+        
+      
+    
+    <li>Validation</li>
+    <li class="wy-breadcrumbs-aside">
+      
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main">
+            <div class="section">
+              
+                <h1 id="bgp-flowspec-validation">BGP Flowspec validation</h1>
+<h2 id="flow-validation">Flow Validation</h2>
+<p>Flowspec route without corresponding covering unicast route.</p>
+<pre><code>klocal@neteng-mx960&gt; show route flow validation
+ 
+inet.0:
+0.0.0.0/0
+                Active unicast route
+                    Dependent flow destinations: 1
+                    Origin: 156.56.5.1, Neighbor AS: 0
+10.0.1.0/24
+                Flow destination (1 entries, 0 match origin, next-as)
+                    Unicast best match: 0.0.0.0/0
+</code></pre>
+
+<p>Flowspec route with corresponding best unicast route</p>
+<pre><code>klocal@neteng-mx960&gt; show route flow validation
+ 
+inet.0:
+10.0.0.0/23
+                Active unicast route
+                    Dependent flow destinations: 1
+                    Origin: 207.75.164.83, Neighbor AS: 65000
+10.0.1.0/24
+                Flow destination (1 entries, 1 match origin, next-as)
+                    Unicast best match: 10.0.0.0/23
+                    Flags: Consistent
+</code></pre>
+
+<pre><code>klocal@neteng-mx960&gt; show route table inetflow.0 10.0.1.0/24 hidden detail
+ 
+inetflow.0: 1 destinations, 1 routes (0 active, 0 holddown, 1 hidden)
+10.0.1/24,20.0.0/24/term:N/A (1 entry, 0 announced)
+         BGP                 /-101
+                Next hop type: Fictitious, Next hop index: 0
+                Address: 0x95e4ae4
+                Next-hop reference count: 1
+                Next hop:
+                State: &lt;Hidden Ext&gt;
+                Peer AS: 65000
+                Age: 2:11
+                Validation State: unverified
+                Task: BGP_65000_11537.207.75.164.83
+                AS path: 65000 ?
+                Communities: traffic-rate:0:0
+                Accepted
+                BMP: Pre: advertise Station: nsnocdev2
+                Validation state: Reject, Originator: 207.75.164.83, Nbr AS: 65000
+                Via: 0.0.0.0/0, Active
+                Localpref: 100
+                Router ID: 207.75.164.83
+                Hidden reason: Flow-route fails validation
+</code></pre>
+
+<pre><code class="text">klocal@neteng-mx960&gt; show route table inetflow.0 10.0.1.0/24 detail
+ 
+inetflow.0: 1 destinations, 1 routes (1 active, 0 holddown, 0 hidden)
+10.0.1/24,20.0.0/24/term:1 (1 entry, 1 announced)
+        *BGP    Preference: 170/-101
+                Next hop type: Fictitious, Next hop index: 0
+                Address: 0x95e4ae4
+                Next-hop reference count: 1
+                Next hop:
+                State: &lt;Active Ext&gt;
+                Peer AS: 65000
+                Age: 6
+                Validation State: unverified
+                Task: BGP_65000_11537.207.75.164.83
+                Announcement bits (1): 0-Flow
+                AS path: 65000 ?
+                Communities: traffic-rate:0:0
+                Accepted
+                BMP: Pre: advertise Station: nsnocdev2
+                Validation state: Accept, Originator: 207.75.164.83, Nbr AS: 65000
+                Via: 10.0.0.0/23, Active
+                Localpref: 100
+                Router ID: 207.75.164.83
+</code></pre>
+              
+            </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+      
+        <a href="../BGPFlowspecIntro/" class="btn btn-neutral" title="Intro"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+    
+  </div>
+
+  Built with <a href="http://www.mkdocs.org">MkDocs</a> using a <a href="https://github.com/snide/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+	  
+        </div>
+      </div>
+
+    </section>
+    
+  </div>
+
+  <div class="rst-versions" role="note" style="cursor: pointer">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      
+      
+        <span><a href="../BGPFlowspecIntro/" style="color: #fcfcfc;">&laquo; Previous</a></span>
+      
+      
+    </span>
+</div>
+    <script src="../../js/theme.js"></script>
+
+</body>
+</html>

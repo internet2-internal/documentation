@@ -10,11 +10,19 @@
     
 
     
+        
     <url>
-     <loc>/BGPFlowspecValidation/</loc>
+     <loc>/bgpflowspec/BGPFlowspecIntro/</loc>
      <lastmod>2017-09-13</lastmod>
      <changefreq>daily</changefreq>
     </url>
+        
+    <url>
+     <loc>/bgpflowspec/BGPFlowspecValidation/</loc>
+     <lastmod>2017-09-13</lastmod>
+     <changefreq>daily</changefreq>
+    </url>
+        
     
 
 </urlset>
