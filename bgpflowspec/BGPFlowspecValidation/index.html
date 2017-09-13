@@ -1,125 +1,105 @@
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  
-  <link rel="shortcut icon" href="../../img/favicon.ico">
-  <title>Validation - Internet2 NS Security Documentation</title>
-  <link href='https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Slab:400,700|Inconsolata:400,700' rel='stylesheet' type='text/css'>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Validation - Internet2 NS Security Documentation</title>
+        <link href="../../css/bootstrap-custom.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome-4.5.0.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="../../css/highlight.css">
+        <link href="../../extra.css" rel="stylesheet">
+        <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+        <![endif]-->
+	
+	<script src="../../js/jquery-1.10.2.min.js"></script>
+        <script src="../../js/bootstrap-3.0.3.min.js"></script>
+        <script src="../../js/highlight.pack.js"></script> 
+    </head>
 
-  <link rel="stylesheet" href="../../css/theme.css" type="text/css" />
-  <link rel="stylesheet" href="../../css/theme_extra.css" type="text/css" />
-  <link rel="stylesheet" href="../../css/highlight.css">
-  <link href="../../extra.css" rel="stylesheet">
-  
-  <script>
-    // Current page data
-    var mkdocs_page_name = "Validation";
-    var mkdocs_page_input_path = "bgpflowspec/BGPFlowspecValidation.md";
-    var mkdocs_page_url = "/bgpflowspec/BGPFlowspecValidation/";
-  </script>
-  
-  <script src="../../js/jquery-2.1.1.min.js"></script>
-  <script src="../../js/modernizr-2.8.3.min.js"></script>
-  <script type="text/javascript" src="../../js/highlight.pack.js"></script> 
-  
-</head>
+    <body>
 
-<body class="wy-body-for-nav" role="document">
+        <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container">
 
-  <div class="wy-grid-for-nav">
+        <!-- Collapsed navigation -->
+        <div class="navbar-header">
+            <!-- Expander button -->
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="../..">Internet2 NS Security Documentation</a>
+        </div>
 
-    
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-      <div class="wy-side-nav-search">
-        <a href="../.." class="icon icon-home"> Internet2 NS Security Documentation</a>
-        <div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
-  </form>
-</div>
-      </div>
+        <!-- Expanded navigation -->
+        <div class="navbar-collapse collapse">
+                <!-- Main navigation -->
+                <ul class="nav navbar-nav">
+                    <li >
+                        <a href="../..">Home</a>
+                    </li>
+                    <li class="dropdown active">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">BGP Flowspec <b class="caret"></b></a>
+                        <ul class="dropdown-menu">
+                            
+<li >
+    <a href="../BGPFlowspecIntro/">Intro</a>
+</li>
+                            
+<li class="active">
+    <a href="./">Validation</a>
+</li>
+                        </ul>
+                    </li>
+                </ul>
 
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
-	<ul class="current">
-	  
-          
-            <li class="toctree-l1">
-		
-    <a class="" href="../..">Home</a>
-	    </li>
-          
-            <li class="toctree-l1">
-		
-    <span class="caption-text">BGP Flowspec</span>
-    <ul class="subnav">
-                <li class="">
-                    
-    <a class="" href="../BGPFlowspecIntro/">Intro</a>
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    <a href="#" data-toggle="modal" data-target="#mkdocs_search_modal">
+                        <i class="fa fa-search"></i> Search
+                    </a>
                 </li>
-                <li class=" current">
-                    
-    <a class="current" href="./">Validation</a>
-    <ul class="subnav">
-            
-    <li class="toctree-l3"><a href="#bgp-flowspec-validation">BGP Flowspec validation</a></li>
-    
-        <ul>
-        
-            <li><a class="toctree-l4" href="#flow-validation">Flow Validation</a></li>
-        
-        </ul>
-    
-
-    </ul>
-                </li>
-    </ul>
-	    </li>
-          
-        </ul>
-      </div>
-      &nbsp;
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-
-      
-      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
-        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-        <a href="../..">Internet2 NS Security Documentation</a>
-      </nav>
-
-      
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../..">Docs</a> &raquo;</li>
-    
-      
-        
-          <li>BGP Flowspec &raquo;</li>
-        
-      
-    
-    <li>Validation</li>
-    <li class="wy-breadcrumbs-aside">
-      
-    </li>
-  </ul>
-  <hr/>
+                    <li >
+                        <a rel="next" href="../BGPFlowspecIntro/">
+                            <i class="fa fa-arrow-left"></i> Previous
+                        </a>
+                    </li>
+                    <li class="disabled">
+                        <a rel="prev" >
+                            Next <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </li>
+            </ul>
+        </div>
+    </div>
 </div>
-          <div role="main">
-            <div class="section">
-              
-                <h1 id="bgp-flowspec-validation">BGP Flowspec validation</h1>
+
+        <div class="container">
+                <div class="col-md-3"><div class="bs-sidebar hidden-print affix well" role="complementary">
+    <ul class="nav bs-sidenav">
+        <li class="main active"><a href="#bgp-flowspec-validation">BGP Flowspec validation</a></li>
+            <li><a href="#flow-validation">Flow Validation</a></li>
+            <li><a href="#peer-max-prefix-policy">Peer max prefix policy</a></li>
+    </ul>
+</div></div>
+                <div class="col-md-9" role="main">
+
+<h1 id="bgp-flowspec-validation">BGP Flowspec validation</h1>
 <h2 id="flow-validation">Flow Validation</h2>
-<p>Flowspec route without corresponding covering unicast route.</p>
-<pre><code>klocal@neteng-mx960&gt; show route flow validation
+<hr />
+<p>Results of <code>show route flow validation</code> without and with covering unicast route.</p>
+<pre><code class="bash">klocal@neteng-mx960&gt; show route flow validation
  
 inet.0:
 0.0.0.0/0
@@ -131,8 +111,7 @@ inet.0:
                     Unicast best match: 0.0.0.0/0
 </code></pre>
 
-<p>Flowspec route with corresponding best unicast route</p>
-<pre><code>klocal@neteng-mx960&gt; show route flow validation
+<pre><code class="bash">klocal@neteng-mx960&gt; show route flow validation
  
 inet.0:
 10.0.0.0/23
@@ -145,7 +124,9 @@ inet.0:
                     Flags: Consistent
 </code></pre>
 
-<pre><code>klocal@neteng-mx960&gt; show route table inetflow.0 10.0.1.0/24 hidden detail
+<hr />
+<p>Results of <code>show route table inetflow.0</code> without and with covering unicast route. Note the second occurrence of <strong>Validation state</strong></p>
+<pre><code class="bash">klocal@neteng-mx960&gt; show route table inetflow.0 10.0.1.0/24 hidden detail
  
 inetflow.0: 1 destinations, 1 routes (0 active, 0 holddown, 1 hidden)
 10.0.1/24,20.0.0/24/term:N/A (1 entry, 0 announced)
@@ -170,7 +151,7 @@ inetflow.0: 1 destinations, 1 routes (0 active, 0 holddown, 1 hidden)
                 Hidden reason: Flow-route fails validation
 </code></pre>
 
-<pre><code class="text">klocal@neteng-mx960&gt; show route table inetflow.0 10.0.1.0/24 detail
+<pre><code class="bash">klocal@neteng-mx960&gt; show route table inetflow.0 10.0.1.0/24 detail
  
 inetflow.0: 1 destinations, 1 routes (1 active, 0 holddown, 0 hidden)
 10.0.1/24,20.0.0/24/term:1 (1 entry, 1 announced)
@@ -194,46 +175,100 @@ inetflow.0: 1 destinations, 1 routes (1 active, 0 holddown, 0 hidden)
                 Localpref: 100
                 Router ID: 207.75.164.83
 </code></pre>
-              
-            </div>
-          </div>
-          <footer>
-  
-    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
-      
-      
-        <a href="../BGPFlowspecIntro/" class="btn btn-neutral" title="Intro"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-      
-    </div>
-  
 
-  <hr/>
+<hr />
+<p>Diff comparison of <code>show route table inetflow.0</code>
+<img alt="Diff of show route table inetflow.0" src="../../img/val_compare.png" /></p>
+<hr />
+<p>Results of <code>show irewall filter __flowspec_default_inet__</code></p>
+<pre><code class="bash">klocal@neteng-mx960&gt; show firewall filter __flowspec_default_inet__
+ 
+Filter: __flowspec_default_inet__
+Counters:
+Name                                                Bytes              Packets
+10.0.1/24,20.0.0/24                                     0                    0
+</code></pre>
 
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-    
-  </div>
+<hr />
+<p>Results of <code>show log</code></p>
+<pre><code class="bash">klocal@neteng-mx960&gt; show log fs
+Sep 12 20:49:41 neteng-mx960 clear-log[91434]: logfile cleared
+Sep 12 20:49:43.665820 inet.0 10.0.1.0/24 add depnode
+Sep 12 20:49:43.665848 inet.0 10.0.1.0/24 dependent resolves via best match 0.0.0.0/0
+Sep 12 20:49:43.665868 inet.0 0.0.0.0/0 add rtnode
+ 
+Sep 12 20:50:08.079789 Flash (inet.0) 10.0.0.0/23 active: has dependents
+Sep 12 20:50:08.079811 inet.0 10.0.0.0/23 add rtnode
+Sep 12 20:50:08.079832 inet.0 10.0.0.0/23 schedule reresolution
+Sep 12 20:50:08.079846 task_job_create_background: create prio 5 job rt-flow resolution for task flow-validate
+Sep 12 20:50:08.080339 background dispatch running job rt-flow resolution for task flow-validate
+Sep 12 20:50:08.080361 inet.0 10.0.0.0/23 reresolving dependents
+Sep 12 20:50:08.080379 inet.0 10.0.1.0/24 dependent resolves via parent rtnode: 10.0.0.0/23
+Sep 12 20:50:08.080395 inet.0 0.0.0.0/0 delete rtnode
+Sep 12 20:50:08.080419 inet.0 10.0.1.0/24 depnode transitions to active: flags &lt;Consistent&gt;
+Sep 12 20:50:08.080460 task_job_delete: delete background job rt-flow resolution for task flow-validate
+Sep 12 20:50:08.080472 background dispatch completed job rt-flow resolution for task flow-validate
+</code></pre>
 
-  Built with <a href="http://www.mkdocs.org">MkDocs</a> using a <a href="https://github.com/snide/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-	  
+<hr />
+<h2 id="peer-max-prefix-policy">Peer max prefix policy</h2>
+<hr />
+<p>Family inet flow policy to set peer max prefix limit and threshold to start logging</p>
+<pre><code class="bash">[edit protocols bgp group GOBGP neighbor 207.75.164.83]
+
+family inet {
+    unicast;
+    flow {
+        prefix-limit {
+            maximum 2;
+            teardown 1;
+        }
+    }
+}
+</code></pre>
+
+<hr />
+<p>Log messages when peer max prefix exceeds threshold and max.</p>
+<pre><code class="bash">Sep 12 21:03:49.761  neteng-mx960 rpd[15794]: BGP_PREFIX_THRESH_EXCEEDED: 207.75.164.83 (External AS 65000): Configured maximum prefix-limit threshold(0) exceeded for inet-flow nlri: 1 (instance master)
+
+Sep 12 21:04:17.444  neteng-mx960 rpd[15794]: BGP_PREFIX_THRESH_EXCEEDED: 207.75.164.83 (External AS 65000): Configured maximum prefix-limit threshold(0) exceeded for inet-flow nlri: 2 (instance master)
+
+Sep 12 21:04:38.238  neteng-mx960 rpd[15794]: BGP_CEASE_PREFIX_LIMIT_EXCEEDED: 207.75.164.83 (External AS 65000): Shutting down peer due to exceeding configured maximum prefix-limit(2) for inet-flow nlri: 3 (instance master)
+
+Sep 12 21:04:38.238  neteng-mx960 rpd[15794]:   Family inet-flow, prefix 10.0.1/24,30.0.0/24/80
+</code></pre></div>
         </div>
-      </div>
 
-    </section>
-    
-  </div>
-
-  <div class="rst-versions" role="note" style="cursor: pointer">
-    <span class="rst-current-version" data-toggle="rst-current-version">
-      
-      
-        <span><a href="../BGPFlowspecIntro/" style="color: #fcfcfc;">&laquo; Previous</a></span>
-      
-      
-    </span>
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="http://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script>var base_url = '../..';</script>
+        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
+        <script src="../../js/base.js"></script><div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Search</h4>
+            </div>
+            <div class="modal-body">
+                <p>
+                    From here you can search these documents. Enter
+                    your search terms below.
+                </p>
+                <form role="form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search..." id="mkdocs-search-query">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
 </div>
-    <script src="../../js/theme.js"></script>
 
-</body>
+    </body>
 </html>
