@@ -88,7 +88,7 @@ inetflow.0: 1 destinations, 1 routes (1 active, 0 holddown, 0 hidden)
 Diff comparison of `show route table inetflow.0`
 ![Diff of show route table inetflow.0](/img/val_compare.png)
 ---
-Results of `show irewall filter __flowspec_default_inet__`
+Results of `show firewall filter __flowspec_default_inet__`
 ```bash
 klocal@neteng-mx960> show firewall filter __flowspec_default_inet__
  
@@ -146,3 +146,4 @@ Sep 12 21:04:38.238  neteng-mx960 rpd[15794]: BGP_CEASE_PREFIX_LIMIT_EXCEEDED: 2
 
 Sep 12 21:04:38.238  neteng-mx960 rpd[15794]:   Family inet-flow, prefix 10.0.1/24,30.0.0/24/80
 ```
+---
