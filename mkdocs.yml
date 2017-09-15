@@ -1,6 +1,7 @@
 site_name: Internet2 NS Security Documentation
-
+site_url: https://github.internet2.edu/pages/NS-Security/documentation/
 repo_url: https://github.internet2.edu/NS-Security/documentation/
+repo_name: NS-Security
 
 theme: readthedocs
 extra_css: [extra.css]
@@ -10,5 +11,3 @@ pages:
 - BGP Flowspec: 
   - BGP Flowspec Intro: BGPFlowspecIntro.md
   - BGP Flowspec Validation: BGPFlowspecValidation.md
-
-markdown_extensions:
