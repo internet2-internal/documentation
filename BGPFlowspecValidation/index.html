@@ -74,6 +74,10 @@
         
             <li><a class="toctree-l4" href="#peer-max-prefix-policy">Peer max prefix policy</a></li>
         
+            <li><a class="toctree-l4" href="#prefix-list">Prefix list</a></li>
+        
+            <li><a class="toctree-l4" href="#prefix-list-to-allow-host-routes">Prefix list to allow host routes</a></li>
+        
         </ul>
     
 
@@ -122,6 +126,7 @@
             <div class="section">
               
                 <h1 id="bgp-flowspec-validation">BGP Flowspec validation</h1>
+<p><em><strong>Diagrams need to be added</strong></em></p>
 <h2 id="flow-validation">Flow Validation</h2>
 <hr />
 <p>Results of <code>show route flow validation</code> without and with covering unicast route.</p>
@@ -262,6 +267,193 @@ Sep 12 21:04:17.444  neteng-mx960 rpd[15794]: BGP_PREFIX_THRESH_EXCEEDED: 207.75
 Sep 12 21:04:38.238  neteng-mx960 rpd[15794]: BGP_CEASE_PREFIX_LIMIT_EXCEEDED: 207.75.164.83 (External AS 65000): Shutting down peer due to exceeding configured maximum prefix-limit(2) for inet-flow nlri: 3 (instance master)
 
 Sep 12 21:04:38.238  neteng-mx960 rpd[15794]:   Family inet-flow, prefix 10.0.1/24,30.0.0/24/80
+</code></pre>
+
+<hr />
+<h2 id="prefix-list">Prefix list</h2>
+<hr />
+<p>Enforce flowspec with standard policy. The following policy matches an exact prefix.</p>
+<pre><code class="bash">klocal@neteng-mx960# top show policy-options policy-statement GOBGP-IN
+term 1 {
+    from {
+        rib inetflow.0;
+        prefix-list GOBGP-FS;
+    }
+    then accept;
+}
+term 2 {
+    from {
+        prefix-list GOBGP-FS;
+    }
+    then accept;
+}
+term 3 {
+    then reject;
+}
+ 
+[edit protocols bgp group GOBGP]
+klocal@neteng-mx960# top show policy-options prefix-list GOBGP-FS
+10.0.0.0/23;
+</code></pre>
+
+<hr />
+<p>The route is rejected because it is more specific than the allowed prefix-list.</p>
+<pre><code class="bash">klocal@neteng-mx960# run show route table inetflow.0 hidden detail
+ 
+inetflow.0: 2 destinations, 2 routes (0 active, 0 holddown, 2 hidden)
+10.0.0/24,20.0.0/24/term:N/A (1 entry, 0 announced)
+         BGP                 /-101
+                Next hop type: Fictitious, Next hop index: 0
+                Address: 0x95e4ae4
+                Next-hop reference count: 2
+                Next hop:
+                State: &lt;Hidden Ext&gt;
+                Peer AS: 65000
+                Age: 26
+                Validation State: unverified
+                Task: BGP_65000_11537.207.75.164.83
+                AS path: 65000 ?
+                AS path: Recorded
+                Communities: traffic-rate:0:0
+                BMP: Pre: advertise Station: nsnocdev2
+                Localpref: 100
+                Router ID: 207.75.164.83
+                Hidden reason: rejected by import policy
+</code></pre>
+
+<hr />
+<p>The prefix list is adjusted to allow more specific prefixes.</p>
+<pre><code class="bash">[edit policy-options policy-statement GOBGP-IN]
+klocal@neteng-mx960# show
+term 1 {
+    from {
+        rib inetflow.0;
+        prefix-list-filter GOBGP-FS orlonger;
+    }
+    then accept;
+}
+term 2 {
+    from {
+        prefix-list GOBGP-FS;
+    }
+    then accept;
+}
+term 3 {
+    then reject;
+}
+ 
+[edit protocols bgp group GOBGP]
+klocal@neteng-mx960# top show policy-options prefix-list GOBGP-FS
+10.0.0.0/23;
+</code></pre>
+
+<hr />
+<pre><code class="bash">klocal@neteng-mx960# run show route table inetflow.0 detail
+ 
+inetflow.0: 2 destinations, 2 routes (2 active, 0 holddown, 0 hidden)
+10.0.0/24,20.0.0/24/term:1 (1 entry, 1 announced)
+        *BGP    Preference: 170/-101
+                Next hop type: Fictitious, Next hop index: 0
+                Address: 0x95e4ae4
+                Next-hop reference count: 2
+                Next hop:
+                State: &lt;Active Ext&gt;
+                Peer AS: 65000
+                Age: 59
+                Validation State: unverified
+                Task: BGP_65000_11537.207.75.164.83
+                Announcement bits (1): 0-Flow
+                AS path: 65000 ?
+                AS path: Recorded
+                Communities: traffic-rate:0:0
+                Accepted
+                BMP: Pre: advertise Station: nsnocdev2
+                Validation state: Accept, Originator: 207.75.164.83, Nbr AS: 65000
+                Via: 10.0.0.0/23, Active
+                Localpref: 100
+                Router ID: 207.75.164.83
+</code></pre>
+
+<hr />
+<h2 id="prefix-list-to-allow-host-routes">Prefix list to allow host routes</h2>
+<hr />
+<p>If you only want to allow host routes (/32) then you need to use a route-filter and will need to maintain prefix sets in multiple locations.</p>
+<pre><code class="bash">[edit policy-options policy-statement GOBGP-IN]
+klocal@neteng-mx960# show
+term 1 {
+    from {
+        rib inetflow.0;
+        route-filter 10.0.0.0/23 prefix-length-range /32-/32;
+    }
+    then accept;
+}
+term 2 {
+    from {
+        rib inet.0;
+        prefix-list GOBGP-FS;
+    }
+    then accept;
+}
+term 3 {
+    then reject;
+}
+ 
+[edit protocols bgp group GOBGP]
+klocal@neteng-mx960# top show policy-options prefix-list GOBGP-FS
+10.0.0.0/23;
+</code></pre>
+
+<hr />
+<p>Route is rejected because it is not a /32</p>
+<pre><code class="bash">klocal@neteng-mx960# run show route table inetflow.0 detail hidden
+ 
+inetflow.0: 2 destinations, 2 routes (1 active, 0 holddown, 1 hidden)
+10.0.1/24,20.0.0/24/term:N/A (1 entry, 0 announced)
+         BGP                 /-101
+                Next hop type: Fictitious, Next hop index: 0
+                Address: 0x95e4ae4
+                Next-hop reference count: 2
+                Next hop:
+                State: &lt;Hidden Ext&gt;
+                Peer AS: 65000
+                Age: 5:33
+                Validation State: unverified
+                Task: BGP_65000_11537.207.75.164.83
+                AS path: 65000 ?
+                AS path: Recorded
+                Communities: traffic-rate:0:0
+                BMP: Pre: advertise Station: nsnocdev2
+                Localpref: 100
+                Router ID: 207.75.164.83
+                Hidden reason: rejected by import policy
+</code></pre>
+
+<hr />
+<p>Route is accepted because it is a /32</p>
+<pre><code class="bash">klocal@neteng-mx960# run show route table inetflow.0 detail
+ 
+inetflow.0: 2 destinations, 2 routes (1 active, 0 holddown, 1 hidden)
+10.0.1.0,20.0.0/24/term:1 (1 entry, 1 announced)
+        *BGP    Preference: 170/-101
+                Next hop type: Fictitious, Next hop index: 0
+                Address: 0x95e4ae4
+                Next-hop reference count: 2
+                Next hop:
+                State: &lt;Active Ext&gt;
+                Peer AS: 65000
+                Age: 2:29
+                Validation State: unverified
+                Task: BGP_65000_11537.207.75.164.83
+                Announcement bits (1): 0-Flow
+                AS path: 65000 ?
+                AS path: Recorded
+                Communities: traffic-rate:0:0
+                Accepted
+                BMP: Pre: advertise Station: nsnocdev2
+                Validation state: Accept, Originator: 207.75.164.83, Nbr AS: 65000
+                Via: 10.0.0.0/23, Active
+                Localpref: 100
+                Router ID: 207.75.164.83
 </code></pre>
 
 <hr />
