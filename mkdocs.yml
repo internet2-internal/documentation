@@ -7,10 +7,8 @@ extra_css: [extra.css]
 
 pages: 
 - Home: index.md
-- BGP Flowspec:
+- BGP Flowspec: 
   - BGP Flowspec Intro: BGPFlowspecIntro.md
   - BGP Flowspec Validation: BGPFlowspecValidation.md
 
 markdown_extensions:
-  - admonition:
-    
